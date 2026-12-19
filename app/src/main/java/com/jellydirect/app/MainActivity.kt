@@ -3,6 +3,8 @@ package com.jellydirect.app
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.clipToBounds
+import com.jellydirect.app.ui.BrandBrush
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.unit.Constraints
 import kotlin.math.roundToInt
 import androidx.compose.ui.graphics.lerp
@@ -184,12 +186,12 @@ private fun PillItem(d: Dest, selected: Boolean, onClick: () -> Unit) {
     val q = p.coerceIn(0f, 1f)
     Row(
         Modifier.focusClick(shape, onClick = onClick)
-            .background(Accent.copy(alpha = 0.12f * q), shape)
-            .border(1.5.dp, Accent.copy(alpha = q), shape)
+            .clip(shape)
+            .drawBehind { drawRect(BrandBrush, alpha = q) }
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(d.icon, d.label, tint = lerp(InkDim, Accent, q))
+        Icon(d.icon, d.label, tint = lerp(InkDim, Color.White, q))
         // The label takes up only as much room as the pill has grown, and fades in as it is revealed.
         Text(
             d.label,
@@ -201,7 +203,7 @@ private fun PillItem(d: Dest, selected: Boolean, onClick: () -> Unit) {
                     layout(gap + (pl.width * q).roundToInt(), pl.height) { pl.placeRelative(gap, 0) }
                 }
                 .graphicsLayer { alpha = ((q - 0.35f) / 0.65f).coerceIn(0f, 1f) },
-            style = Type.labelLarge, color = Accent, maxLines = 1,
+            style = Type.labelLarge, color = Color.White, maxLines = 1,
         )
     }
 }
